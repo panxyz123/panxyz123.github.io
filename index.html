@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuxin Pan</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="ML systems engineer. From LLM agents down to CUDA kernels.">
+<style>
+:root{--bg:#fafaf7;--fg:#1c1c1a;--mute:#6b6b66;--line:#e2e1da;--acc:#2f5d50;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#131413;--fg:#ecebe5;--mute:#9a9a92;--line:#2b2c2a;--acc:#8fc7b4;--card:#1a1b1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:72px 0 40px}
+h1{font-size:2.2rem;margin:0 0 8px;letter-spacing:-.02em}
+.lead{font-size:1.15rem;max-width:640px}
+.meta{color:var(--mute);margin-top:12px}
+.links a{margin-right:16px}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:56px 0 18px}
+.stack{position:relative;border-left:2px solid var(--line);margin-left:6px;padding-left:28px}
+.layer{position:relative;margin-bottom:34px}
+.layer::before{content:"";position:absolute;left:-37px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tag{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--acc);font-weight:600}
+.layer h3{margin:2px 0 6px;font-size:1.25rem}
+.layer p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:12px}
+.card b{display:block}
+.card span{color:var(--mute);font-size:.95rem}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nums i{font-style:normal;font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg)}
+.badge{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.prod{background:var(--acc);color:var(--bg)}
+.proj{border:1px solid var(--line);color:var(--mute)}
+.hack{background:transparent;border:1px solid var(--acc);color:var(--acc)}
+.course{background:var(--line);color:var(--fg)}
+.legend{color:var(--mute);font-size:.92rem;margin:0 0 22px}
+.bridge{color:var(--mute);font-size:.95rem;border-left:3px solid var(--acc);padding-left:12px;margin-top:12px}
+.tl{display:grid;grid-template-columns:150px 1fr;gap:6px 20px}
+.tl div:nth-child(odd){color:var(--mute);font-size:.92rem}
+.tl div:nth-child(even){margin-bottom:14px}
+footer{padding:48px 0 72px;color:var(--mute)}
+@media(max-width:560px){.tl{grid-template-columns:1fr}.tl div:nth-child(even){margin-bottom:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Yuxin Pan</h1>
+  <p class="lead">I own ML systems end to end. This page follows one thread through my work: how an LLM application is built, served, compressed, and finally made fast at the kernel level.</p>
+  <div class="meta">M.S. ECE (ML &amp; Data Science), UC San Diego, graduating March 2027</div>
+  <p class="links"><a href="https://github.com/panxyz123">GitHub</a><a href="https://www.linkedin.com/in/yuxin-pan-/">LinkedIn</a></p>
+</header>
+
+<h2>The stack, top to bottom</h2>
+<p class="legend">Tags show where each piece of work was done: shipped at WeRide, a personal project, a hackathon, or a course.</p>
+<div class="stack">
+
+  <section class="layer">
+    <div class="tag">1 · Application</div>
+    <h3>LLM agents that people actually use</h3>
+    <p>I build agents around a concrete workload, then measure what they cost.</p>
+    <div class="card"><span class="badge prod">Production at WeRide</span><b>WeRide: training-log analysis agent</b>
+      <span>LangGraph agent that loads logs at multiple levels and drills down on demand, used for TensorBoard comparison.</span>
+      <div class="nums"><i>95% less manual review effort</i><i>85% lower latency</i></div></div>
+    <div class="card"><span class="badge proj">Personal project</span><b><a href="https://github.com/panxyz123/Child-Facing-Chatbot-SFT">Safe LLM-SLM Agentic System</a></b>
+      <span>Child-facing agent: LoRA-fine-tuned TinyLlama, RAG, safety guardrails. Winner of the Rapidfire-AI SFT competition.</span>
+      <div class="nums"><i>+18% BERTScore-F1</i><i>+32% age-target alignment</i><i>0.9+ RAG precision and recall</i><i>99.9%+ compliance</i></div></div>
+    <div class="card"><span class="badge hack">Hackathon project</span><b><a href="https://github.com/panxyz123/DeBet_API">DeBet scorer API</a></b>
+      <span>Winner of the 26 SDxUCSD Hackathon. Multi-model LLM framework (OpenAI, Anthropic, Gemini) that scores argument strength by how much it should shift a rational skeptic's belief, with a full audit trail.</span></div>
+    <div class="card"><span class="badge course">Course project</span><b><a href="https://github.com/panxyz123/RAG-Context-Engineering-Project">RAG and context engineering</a></b>
+      <span>RAG over the RapidFire AI docs, tuned by a 10-configuration ablation on a 22-question golden set. Biggest gain came from file-level rank-weighted aggregation.</span>
+      <div class="nums"><i>score 0.718 to 0.878 vs baseline</i><i>precision 0.46 to 0.87</i><i>correctness 0.76 to 0.95</i></div></div>
+    <p class="bridge">An agent makes many model calls. That is where cost and latency come from, so the next layer is how those calls are served.</p>
+  </section>
+
+  <section class="layer">
+    <div class="tag">2 · Serving and LLM inference optimization</div>
+    <h3>Turning a model into a fast, cheap service</h3>
+    <div class="card"><span class="badge proj">Personal project</span><b><a href="https://github.com/panxyz123/Child-Facing-Chatbot-SFT">Safe LLM-SLM Agentic System: vLLM serving</a></b>
+      <span>Rebuilt inference on vLLM with PagedAttention and continuous batching. Added prefix caching so the KV cache of shared RAG context is reused across requests, which cuts time-to-first-token on long shared-context prompts.</span>
+      <div class="nums"><i>3x throughput</i><i>2.5x faster decode</i><i>6.3x lower time-to-first-token</i></div></div>
+    <div class="card"><span class="badge prod">Production at WeRide</span><b>WeRide: video inference on NVIDIA Triton Inference Server</b>
+      <span>Profiled the pipeline, then deployed with dynamic batching for 6+ production teams.</span>
+      <div class="nums"><i>1.8x end-to-end throughput</i></div></div>
+    <div class="card"><span class="badge proj">Personal project</span><b><a href="https://github.com/panxyz123/reddit-sentiment-analysis-system">Real-Time Sentiment Analysis Inference Service</a></b>
+      <span>Fine-tuned, quantized DistilBERT behind FastAPI with dynamic batching; Redis and Kafka pipeline.</span>
+      <div class="nums"><i>93.7% F1</i><i>2x inference speedup</i><i>75.8% smaller model</i><i>2000x faster hot-key queries</i></div></div>
+    <p class="bridge">Batching and caching only go so far. The model itself has to get cheaper.</p>
+  </section>
+
+  <section class="layer">
+    <div class="tag">3 · Model optimization</div>
+    <h3>Making the model cheaper without losing accuracy</h3>
+    <div class="card"><span class="badge prod">Production at WeRide</span><b>WeRide: SAM3 INT8 quantization</b>
+      <span>NVIDIA ModelOpt and TensorRT, explicit Q/DQ, entropy calibration, SmoothQuant, sensitivity scanning.</span>
+      <div class="nums"><i>5.8x vs PyTorch FP32 on RTX 4090</i><i>within 0.3% AP drop</i></div></div>
+    <p class="bridge">Quantization pays off through fusion: fewer memory round trips. To understand why, I went down to the kernel.</p>
+  </section>
+
+  <section class="layer">
+    <div class="tag">4 · Profiling and kernels</div>
+    <h3>Understanding where the time goes</h3>
+    <div class="card"><span class="badge proj">Personal project</span><b><a href="https://github.com/panxyz123/cuda-llm-inference-primitives-t4">CUDA Kernel Optimization of LLM Inference Primitives</a></b>
+      <span>Reduction, softmax, RMSNorm, and fused RMSNorm + INT8 in C++/CUDA with a PyTorch extension, on a Tesla T4. Nsight Compute and roofline analysis explain each result, including the one where I lose to PyTorch.</span>
+      <div class="nums"><i>reduction at 86% of peak bandwidth</i><i>fused INT8: 12x vs eager, 1.2x vs torch.compile</i><i>DRAM reads 613 MB to 302 MB</i></div></div>
+    <p class="bridge">Next: a KV-cache memory study for long-context decoding, which connects the kernel-level view of memory traffic back to the serving numbers in layer 2.</p>
+  </section>
+</div>
+
+<footer>Yuxin Pan</footer>
+</div>
+</body>
+</html>

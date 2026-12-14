@@ -48,7 +48,7 @@ footer{padding:48px 0 72px;color:var(--mute)}
 <div class="wrap">
 <header>
   <h1>Yuxin Pan</h1>
-  <p class="lead">I own ML systems end to end. This page follows one thread through my work: how an LLM application is built, served, compressed, and finally made fast at the kernel level.</p>
+  <p class="lead">I own ML systems end to end. This page follows one thread through my work: how an LLM application is built, served, compressed, and finally made fast at the kernel level. I also contribute to open source: <a href="#open-source">SGLang-Omni, vLLM, TensorRT Model Optimizer and llama.cpp</a>.</p>
   <div class="meta">M.S. ECE (ML &amp; Data Science), UC San Diego, graduating June 2027</div>
   <p class="links"><a href="https://github.com/panxyz123">GitHub</a><a href="https://www.linkedin.com/in/yuxin-pan-/">LinkedIn</a></p>
 </header>
@@ -64,7 +64,7 @@ footer{padding:48px 0 72px;color:var(--mute)}
     <div class="card"><span class="badge prod">Production at WeRide</span><b>WeRide: training-log analysis agent</b>
       <span>LangGraph agent that loads logs at multiple levels and drills down on demand, used for TensorBoard comparison.</span>
       <div class="nums"><i>95% less manual review effort</i><i>85% lower latency</i></div></div>
-    <div class="card"><span class="badge proj">Personal project</span><b><a href="https://github.com/panxyz123/Child-Facing-Chatbot-SFT">Safe LLM-SLM Agentic System</a></b>
+    <div class="card"><span class="badge proj">Personal project</span><b><a href="https://github.com/panxyz123/Child-Facing-Chatbot-SFT">Sprout: Child-Facing Agentic RAG System, from LoRA SFT to vLLM Inference Serving</a></b>
       <span>Child-facing agent: LoRA-fine-tuned TinyLlama, RAG, safety guardrails. Winner of the Rapidfire-AI SFT competition.</span>
       <div class="nums"><i>+18% BERTScore-F1</i><i>+32% age-target alignment</i><i>0.9+ RAG precision and recall</i><i>99.9%+ compliance</i></div></div>
     <div class="card"><span class="badge hack">Hackathon project</span><b><a href="https://github.com/panxyz123/DeBet_API">DeBet scorer API</a></b>
@@ -72,14 +72,16 @@ footer{padding:48px 0 72px;color:var(--mute)}
     <div class="card"><span class="badge course">Course project</span><b><a href="https://github.com/panxyz123/RAG-Context-Engineering-Project">RAG and context engineering</a></b>
       <span>RAG over the RapidFire AI docs, tuned by a 10-configuration ablation on a 22-question golden set. Biggest gain came from file-level rank-weighted aggregation.</span>
       <div class="nums"><i>score 0.718 to 0.878 vs baseline</i><i>precision 0.46 to 0.87</i><i>correctness 0.76 to 0.95</i></div></div>
-    <div class="card"><span class="badge course">Course project</span><b><a href="https://github.com/Floopybeep/MultiAgentResearch">Fault recovery in LLM multi-agent systems</a></b></div>
+    <div class="card"><span class="badge course">Course project</span><b><a href="https://github.com/Floopybeep/MultiAgentResearch">Fault recovery in LLM multi-agent systems</a></b>
+      <span>Injected tool, delegation, budget and prompt-injection faults into a LangGraph multi-agent research system (10 FRAMES questions), then compared full restart with selective recovery and automatic fault detection.</span>
+      <div class="nums"><i>40% to 89% fewer recovery tokens</i><i>recovery latency 30.5 s to 22.0 s</i><i>all injected faults detected</i></div></div>
     <p class="bridge">An agent makes many model calls. That is where cost and latency come from, so the next layer is how those calls are served.</p>
   </section>
 
   <section class="layer">
     <div class="tag">2 · Serving and LLM inference optimization</div>
     <h3>Turning a model into a fast, cheap service</h3>
-    <div class="card"><span class="badge proj">Personal project</span><b><a href="https://github.com/panxyz123/Child-Facing-Chatbot-SFT">Safe LLM-SLM Agentic System: vLLM serving</a></b>
+    <div class="card"><span class="badge proj">Personal project</span><b><a href="https://github.com/panxyz123/Child-Facing-Chatbot-SFT">Sprout: vLLM Inference Serving</a></b>
       <span>Rebuilt inference on vLLM with PagedAttention and continuous batching. Added prefix caching so the KV cache of shared RAG context is reused across requests, which cuts time-to-first-token on long shared-context prompts.</span>
       <div class="nums"><i>3x throughput</i><i>2.5x faster decode</i><i>6.3x lower time-to-first-token</i></div></div>
     <div class="card"><span class="badge proj">Personal project</span><b><a href="https://github.com/panxyz123/llm-serving-goodput-24gb">LLM Serving Goodput Study on 24 GB GPUs</a></b>
@@ -112,16 +114,20 @@ footer{padding:48px 0 72px;color:var(--mute)}
   </section>
 </div>
 
-<h2>Open source</h2>
+<h2 id="open-source">Open source</h2>
 <div class="card"><b>SGLang-Omni</b>
-  <span>Realtime API usage schema alignment (issue <a href="https://github.com/sgl-project/sglang-omni/issues/4719">#4719</a>, PR <a href="https://github.com/sgl-project/sglang-omni/pull/4875">#4875</a>, in review); per-turn token usage accounting (PR <a href="https://github.com/sgl-project/sglang-omni/pull/4973">#4973</a>, draft)</span></div>
+  <span>Realtime API usage schema alignment (issue <a href="https://github.com/sgl-project/sglang-omni/issues/4719">#4719</a>, PR <a href="https://github.com/sgl-project/sglang-omni/pull/4875">#4875</a>, in review); per-turn token usage accounting (PR <a href="https://github.com/sgl-project/sglang-omni/pull/4973">#4973</a>, draft)</span>
+  <div class="nums"><i>multimodal</i><i>realtime API</i></div></div>
 <div class="card"><b>NVIDIA TensorRT Model Optimizer</b>
-  <span>Fixed ONNX autotune QDQ baseline import for ORT-quantized baselines (issue <a href="https://github.com/NVIDIA/Model-Optimizer/issues/3739">#3739</a>, PR <a href="https://github.com/NVIDIA/Model-Optimizer/pull/3746">#3746</a>, in review)</span></div>
+  <span>Fixed ONNX autotune QDQ baseline import for ORT-quantized baselines (issue <a href="https://github.com/NVIDIA/Model-Optimizer/issues/3739">#3739</a>, PR <a href="https://github.com/NVIDIA/Model-Optimizer/pull/3746">#3746</a>, in review)</span>
+  <div class="nums"><i>model compression</i><i>quantization</i></div></div>
 <div class="card"><b>vLLM</b>
   <span>Fixed Gemma 3n embedding of &lt;end_of_image&gt;/&lt;end_of_audio&gt; tokens, which raised image PPL by about 9.8% (issue <a href="https://github.com/vllm-project/vllm/issues/73546">#73546</a>, PR <a href="https://github.com/vllm-project/vllm/pull/73598">#73598</a>, in review)<br>
-  Support mm_device_do_normalize for Gemma 3n (issue <a href="https://github.com/vllm-project/vllm/issues/72871">#72871</a>, PR <a href="https://github.com/vllm-project/vllm/pull/73253">#73253</a>, draft)</span></div>
+  Support mm_device_do_normalize for Gemma 3n (issue <a href="https://github.com/vllm-project/vllm/issues/72871">#72871</a>, PR <a href="https://github.com/vllm-project/vllm/pull/73253">#73253</a>, draft)</span>
+  <div class="nums"><i>multimodal</i><i>LLM serving</i></div></div>
 <div class="card"><b>llama.cpp</b>
-  <span>Fixed server streaming start events skipped when the first token is a partial UTF-8 character (PR <a href="https://github.com/ggml-org/llama.cpp/pull/33950">#33950</a>, draft)</span></div>
+  <span>Fixed server streaming start events skipped when the first token is a partial UTF-8 character (PR <a href="https://github.com/ggml-org/llama.cpp/pull/33950">#33950</a>, draft)</span>
+  <div class="nums"><i>local inference</i><i>streaming</i></div></div>
 
 <footer>Yuxin Pan</footer>
 </div>

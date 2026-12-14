@@ -30,11 +30,11 @@ h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mut
 .card span{color:var(--mute);font-size:.95rem}
 .nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .nums i{font-style:normal;font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg)}
-.badge{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;border-radius:4px;padding:1px 7px;margin-bottom:6px}
-.prod{background:var(--acc);color:var(--bg)}
-.proj{border:1px solid var(--line);color:var(--mute)}
-.hack{background:transparent;border:1px solid var(--acc);color:var(--acc)}
-.course{background:var(--line);color:var(--fg)}
+.card .badge{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.card .prod{background:var(--acc);color:var(--bg)}
+.card .proj{border:1px solid var(--line);color:var(--mute)}
+.card .hack{background:transparent;border:1px solid var(--acc);color:var(--acc)}
+.card .course{background:var(--line);color:var(--fg)}
 .legend{color:var(--mute);font-size:.92rem;margin:0 0 22px}
 .bridge{color:var(--mute);font-size:.95rem;border-left:3px solid var(--acc);padding-left:12px;margin-top:12px}
 .tl{display:grid;grid-template-columns:150px 1fr;gap:6px 20px}
@@ -49,7 +49,7 @@ footer{padding:48px 0 72px;color:var(--mute)}
 <header>
   <h1>Yuxin Pan</h1>
   <p class="lead">I own ML systems end to end. This page follows one thread through my work: how an LLM application is built, served, compressed, and finally made fast at the kernel level.</p>
-  <div class="meta">M.S. ECE (ML &amp; Data Science), UC San Diego, graduating March 2027</div>
+  <div class="meta">M.S. ECE (ML &amp; Data Science), UC San Diego, graduating June 2027</div>
   <p class="links"><a href="https://github.com/panxyz123">GitHub</a><a href="https://www.linkedin.com/in/yuxin-pan-/">LinkedIn</a></p>
 </header>
 
@@ -72,6 +72,7 @@ footer{padding:48px 0 72px;color:var(--mute)}
     <div class="card"><span class="badge course">Course project</span><b><a href="https://github.com/panxyz123/RAG-Context-Engineering-Project">RAG and context engineering</a></b>
       <span>RAG over the RapidFire AI docs, tuned by a 10-configuration ablation on a 22-question golden set. Biggest gain came from file-level rank-weighted aggregation.</span>
       <div class="nums"><i>score 0.718 to 0.878 vs baseline</i><i>precision 0.46 to 0.87</i><i>correctness 0.76 to 0.95</i></div></div>
+    <div class="card"><span class="badge course">Course project</span><b><a href="https://github.com/Floopybeep/MultiAgentResearch">Fault recovery in LLM multi-agent systems</a></b></div>
     <p class="bridge">An agent makes many model calls. That is where cost and latency come from, so the next layer is how those calls are served.</p>
   </section>
 
@@ -81,6 +82,9 @@ footer{padding:48px 0 72px;color:var(--mute)}
     <div class="card"><span class="badge proj">Personal project</span><b><a href="https://github.com/panxyz123/Child-Facing-Chatbot-SFT">Safe LLM-SLM Agentic System: vLLM serving</a></b>
       <span>Rebuilt inference on vLLM with PagedAttention and continuous batching. Added prefix caching so the KV cache of shared RAG context is reused across requests, which cuts time-to-first-token on long shared-context prompts.</span>
       <div class="nums"><i>3x throughput</i><i>2.5x faster decode</i><i>6.3x lower time-to-first-token</i></div></div>
+    <div class="card"><span class="badge proj">Personal project</span><b><a href="https://github.com/panxyz123/llm-serving-goodput-24gb">LLM Serving Goodput Study on 24 GB GPUs</a></b>
+      <span>SLO-driven study on A30 and Blackwell GPUs of how to split memory across weights, draft model and KV cache under two MLPerf SLOs, comparing SGLang and vLLM with Qwen3-4B.</span>
+      <div class="nums"><i>33%+ goodput from 52% more KV tokens</i><i>4x goodput with block-wise FP8 on Blackwell</i><i>52% lower p99 TPOT with n-gram speculative decoding</i></div></div>
     <div class="card"><span class="badge prod">Production at WeRide</span><b>WeRide: video inference on NVIDIA Triton Inference Server</b>
       <span>Profiled the pipeline, then deployed with dynamic batching for 6+ production teams.</span>
       <div class="nums"><i>1.8x end-to-end throughput</i></div></div>
@@ -105,9 +109,19 @@ footer{padding:48px 0 72px;color:var(--mute)}
     <div class="card"><span class="badge proj">Personal project</span><b><a href="https://github.com/panxyz123/cuda-llm-inference-primitives-t4">CUDA Kernel Optimization of LLM Inference Primitives</a></b>
       <span>Reduction, softmax, RMSNorm, and fused RMSNorm + INT8 in C++/CUDA with a PyTorch extension, on a Tesla T4. Nsight Compute and roofline analysis explain each result, including the one where I lose to PyTorch.</span>
       <div class="nums"><i>reduction at 86% of peak bandwidth</i><i>fused INT8: 12x vs eager, 1.2x vs torch.compile</i><i>DRAM reads 613 MB to 302 MB</i></div></div>
-    <p class="bridge">Next: a KV-cache memory study for long-context decoding, which connects the kernel-level view of memory traffic back to the serving numbers in layer 2.</p>
   </section>
 </div>
+
+<h2>Open source</h2>
+<div class="card"><b>SGLang-Omni</b>
+  <span>Realtime API usage schema alignment (issue <a href="https://github.com/sgl-project/sglang-omni/issues/4719">#4719</a>, PR <a href="https://github.com/sgl-project/sglang-omni/pull/4875">#4875</a>, in review); per-turn token usage accounting (PR <a href="https://github.com/sgl-project/sglang-omni/pull/4973">#4973</a>, draft)</span></div>
+<div class="card"><b>NVIDIA TensorRT Model Optimizer</b>
+  <span>Fixed ONNX autotune QDQ baseline import for ORT-quantized baselines (issue <a href="https://github.com/NVIDIA/Model-Optimizer/issues/3739">#3739</a>, PR <a href="https://github.com/NVIDIA/Model-Optimizer/pull/3746">#3746</a>, in review)</span></div>
+<div class="card"><b>vLLM</b>
+  <span>Fixed Gemma 3n embedding of &lt;end_of_image&gt;/&lt;end_of_audio&gt; tokens, which raised image PPL by about 9.8% (issue <a href="https://github.com/vllm-project/vllm/issues/73546">#73546</a>, PR <a href="https://github.com/vllm-project/vllm/pull/73598">#73598</a>, in review)<br>
+  Support mm_device_do_normalize for Gemma 3n (issue <a href="https://github.com/vllm-project/vllm/issues/72871">#72871</a>, PR <a href="https://github.com/vllm-project/vllm/pull/73253">#73253</a>, draft)</span></div>
+<div class="card"><b>llama.cpp</b>
+  <span>Fixed server streaming start events skipped when the first token is a partial UTF-8 character (PR <a href="https://github.com/ggml-org/llama.cpp/pull/33950">#33950</a>, draft)</span></div>
 
 <footer>Yuxin Pan</footer>
 </div>
